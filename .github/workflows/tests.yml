@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.x" }
+          - { os: windows-latest, python: "3.x" }
+          - { os: macos-latest, python: "3.x" }
+          # the oldest version the README promises
+          - { os: ubuntu-24.04, python: "3.9" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests
+        run: python -m unittest discover -s tests -v
+      - name: Check the command line starts
+        run: python wa_migration_doctor.py --version
+      - name: Check the recorder script parses
+        if: runner.os == 'Linux'
+        run: bash -n tools/watch_progress.sh

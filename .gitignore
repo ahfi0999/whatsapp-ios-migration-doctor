@@ -1,0 +1,22 @@
+# Chat databases and keys must never be committed.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.crypt12
+*.crypt14
+*.crypt15
+*.key
+key.txt
+*.apk
+*.apkm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local output
+recordings/
+*.log
